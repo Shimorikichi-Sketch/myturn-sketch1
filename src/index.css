@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MyTurn Design System
+   Calm, institutional, trustworthy
+   Modern aesthetic with Indian institutional sensibility
+*/
+
+@layer base {
+  :root {
+    /* Soft cream background with subtle warmth */
+    --background: 45 30% 97%;
+    --foreground: 220 30% 12%;
+
+    /* Cards - clean white with slight warmth */
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 12%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 12%;
+
+    /* Primary - Rich teal blue (modern, trustworthy) */
+    --primary: 200 65% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft sage */
+    --secondary: 150 15% 94%;
+    --secondary-foreground: 220 25% 20%;
+
+    /* Muted - Warm grey */
+    --muted: 45 10% 91%;
+    --muted-foreground: 220 15% 40%;
+
+    /* Accent - Soft mint for success states */
+    --accent: 160 30% 92%;
+    --accent-foreground: 160 45% 25%;
+
+    /* Status colors - refined palette */
+    --stable: 158 45% 42%;
+    --stable-foreground: 0 0% 100%;
+    --buffered: 38 85% 52%;
+    --buffered-foreground: 38 90% 15%;
+    --surge: 4 70% 55%;
+    --surge-foreground: 0 0% 100%;
+
+    /* Institutional teal for headers */
+    --institutional: 200 65% 32%;
+    --institutional-foreground: 0 0% 100%;
+
+    /* Borders - very subtle */
+    --border: 45 15% 88%;
+    --input: 45 15% 88%;
+    --ring: 200 65% 38%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 200 55% 22%;
+    --sidebar-foreground: 45 20% 95%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 200 55% 22%;
+    --sidebar-accent: 200 50% 28%;
+    --sidebar-accent-foreground: 45 20% 95%;
+    --sidebar-border: 200 45% 30%;
+    --sidebar-ring: 158 45% 42%;
+  }
+
+  .dark {
+    --background: 220 25% 10%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 150 35% 50%;
+    --primary-foreground: 220 25% 10%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 150 30% 20%;
+    --accent-foreground: 150 35% 70%;
+
+    --stable: 150 35% 50%;
+    --stable-foreground: 150 35% 10%;
+    --buffered: 35 70% 55%;
+    --buffered-foreground: 35 70% 10%;
+    --surge: 0 65% 55%;
+    --surge-foreground: 0 0% 100%;
+
+    --institutional: 215 40% 30%;
+    --institutional-foreground: 40 20% 95%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 150 35% 50%;
+
+    --sidebar-background: 220 25% 8%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 150 35% 50%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 150 35% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Institutional typography scale */
+  h1 {
+    @apply text-3xl font-semibold tracking-tight text-foreground;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold tracking-tight text-foreground;
+  }
+
+  h3 {
+    @apply text-xl font-medium text-foreground;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+}
+
+@layer components {
+  /* Role selection cards */
+  .role-card {
+    @apply relative flex flex-col items-center justify-center p-8 rounded-xl border-2 border-border bg-card transition-all duration-200 cursor-pointer;
+    @apply hover:border-primary hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  .role-card-active {
+    @apply border-primary bg-primary/5 shadow-lg shadow-primary/10;
+  }
+
+  /* Intent category cards */
+  .intent-card {
+    @apply flex items-center gap-4 p-5 rounded-lg border border-border bg-card transition-all duration-150 cursor-pointer;
+    @apply hover:bg-secondary hover:border-primary/30;
+  }
+
+  .intent-card-selected {
+    @apply bg-accent border-stable/40;
+  }
+
+  /* Institution cards */
+  .institution-card {
+    @apply p-5 rounded-lg border border-border bg-card transition-shadow duration-150;
+    @apply hover:shadow-md;
+  }
+
+  /* Status badges */
+  .status-stable {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-stable/15 text-stable;
+  }
+
+  .status-buffered {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-buffered/15 text-buffered;
+  }
+
+  .status-surge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-surge/15 text-surge;
+  }
+
+  /* Dashboard metric cards */
+  .metric-card {
+    @apply p-6 rounded-lg border border-border bg-card;
+  }
+
+  /* Flow visualization */
+  .flow-segment {
+    @apply flex-1 p-4 rounded-lg text-center transition-all duration-300;
+  }
+
+  .flow-arriving {
+    @apply bg-primary/10 border border-primary/20;
+  }
+
+  .flow-buffered {
+    @apply bg-buffered/10 border border-buffered/20;
+  }
+
+  .flow-processing {
+    @apply bg-stable/10 border border-stable/20;
+  }
+
+  .flow-completed {
+    @apply bg-muted border border-border;
+  }
+}
+
+@layer utilities {
+  /* Institutional header bar */
+  .header-institutional {
+    @apply bg-institutional text-institutional-foreground;
+  }
+
+  /* Calm animations */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Subtle pulse for live indicators */
+  .animate-pulse-subtle {
+    animation: pulseSubtle 3s ease-in-out infinite;
+  }
+
+  @keyframes pulseSubtle {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+}
